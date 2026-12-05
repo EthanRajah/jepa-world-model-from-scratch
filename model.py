@@ -17,8 +17,25 @@ def init_env_state(room_size: int = 8, seed: int | None = None) -> torch.Tensor:
         return torch.randint(0, room_size - 1, (2,), dtype=torch.float32, generator=gen)
     return torch.randint(0, room_size - 1, (2,), dtype=torch.float32)
 
-# Step 2 - apply_action (not yet solved)
-# TODO: implement
+# Step 2 - apply_action
+def apply_action(state: torch.Tensor, action: int, room_size: int = 8) -> torch.Tensor:
+    # Apply a discrete action to the agent state with wall clamping
+    next_state = state
+    if action == 0:
+        # Move up
+        next_state[1] -= 1
+    elif action == 1:
+        # Move down
+        next_state[1] += 1
+    elif action == 2:
+        # Move left
+        next_state[0] -= 1
+    elif action == 3:
+        # Move right
+        next_state[0] += 1
+    # Clamp to room boundaries
+    next_state = torch.clamp(next_state, min=0, max=room_size-1)
+    return next_state
 
 # Step 3 - render_observation (not yet solved)
 # TODO: implement
