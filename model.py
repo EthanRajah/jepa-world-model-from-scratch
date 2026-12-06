@@ -46,7 +46,7 @@ def render_observation(state: torch.Tensor, room_size: int = 8) -> torch.Tensor:
 
 # Step 4 - env_reset
 def env_reset(room_size: int = 8, seed: int | None = None) -> tuple[torch.Tensor, torch.Tensor]:
-    # TODO: Reset the environment by sampling a new state and its observation.
+    # Reset the environment by sampling a new state and its observation.
     init_state = init_env_state(room_size, seed)
     obs = render_observation(init_state, room_size)
     return (init_state, obs)
