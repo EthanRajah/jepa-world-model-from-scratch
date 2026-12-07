@@ -20,7 +20,7 @@ def init_env_state(room_size: int = 8, seed: int | None = None) -> torch.Tensor:
 # Step 2 - apply_action
 def apply_action(state: torch.Tensor, action: int, room_size: int = 8) -> torch.Tensor:
     # Apply a discrete action to the agent state with wall clamping
-    next_state = state
+    next_state = state.clone()
     if action == 0:
         # Move up
         next_state[1] -= 1
